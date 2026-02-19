@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Photo Frame Generator</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+    canvas {
+      border: 3px solid black;
+      margin-top: 20px;
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Photo Frame Generator</h2>
+
+<input type="text" id="name" placeholder="Enter your name"><br>
+<input type="text" id="series" placeholder="Enter your series"><br>
+<input type="file" id="photo"><br>
+<button onclick="generate()">Generate</button>
+<button onclick="download()">Download</button>
+
+<br>
+
+<canvas id="canvas" width="400" height="500"></canvas>
+
+<script>
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+
+  function generate() {
+    const name = document.getElementById("name").value;
+    const series = document.getElementById("series").value;
+    const photo = document.getElementById("photo").files[0];
+
+    if (!photo) {
+      alert("Please upload a photo");
+      return;
+    }
+
+    const img = new Image();
+    img.onload = function () {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.drawImage(img, 50, 80, 300, 300);
+
+      ctx.fillStyle = "#000";
+      ctx.font = "20px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText(name, canvas.width / 2, 420);
+
+      ctx.font = "16px Arial";
+      ctx.fillText(series, canvas.width / 2, 450);
+    };
+
+    img.src = URL.createObjectURL(photo);
+  }
+
+  function download() {
+    const link = document.createElement("a");
+    link.download = "photo-frame.png";
+    link.href = canvas.toDataURL();
+    link.click();
+  }
+</script>
+
+</body>
+</html>
